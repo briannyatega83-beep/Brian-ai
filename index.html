@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BRIAN AI | Your AI Consultant</title>
+
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{font-family:Arial,sans-serif;background:#080d18;color:white}
+
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a3b}
+
+.logo{font-size:25px;font-weight:bold;color:#69a9ff}
+
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+
+.hero{text-align:center;padding:100px 20px 75px;background:radial-gradient(ellipse at top,#183968,#080d18 70%)}
+
+.tag{color:#80b8ff;border:1px solid #315d91;padding:9px 16px;border-radius:30px;font-size:12px}
+
+h1{font-size:clamp(42px,8vw,70px);margin:30px 0 18px}
+
+h1 span{color:#69a9ff}
+
+.hero p{color:#b9c4d6;max-width:570px;margin:auto;line-height:1.8}
+
+.btn{display:inline-block;background:#438ff0;color:white;padding:15px 28px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:30px;border:0;cursor:pointer}
+
+section{padding:65px 7%;text-align:center}
+
+h2{font-size:32px;margin-bottom:18px}
+
+.sub{color:#aab7ca;line-height:1.7}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:35px}
+
+.feature{background:#111c2d;border:1px solid #263851;padding:28px;border-radius:15px;text-align:left}
+
+.feature h3{margin:12px 0;color:#80b8ff}
+
+.feature p{color:#aab7ca;line-height:1.7;font-size:14px}
+
+#chat{background:#0d1524}
+
+.chatbox{max-width:650px;margin:30px auto 0;background:#111c2d;border:1px solid #30415b;border-radius:15px;padding:20px;text-align:left}
+
+.messages{height:260px;overflow-y:auto;padding:10px}
+
+.msg{padding:13px;margin:10px 0;border-radius:10px;line-height:1.5;max-width:90%;font-size:14px}
+
+.bot{background:#20334f}
+
+.user{background:#256ac1;margin-left:auto}
+
+.inputrow{display:flex;gap:8px;margin-top:15px}
+
+input{min-width:0;flex:1;padding:15px;border-radius:8px;background:#080d18;border:1px solid #40516c;color:white}
+
+.send{background:#438ff0;color:white;border:0;border-radius:8px;padding:0 20px;cursor:pointer}
+
+.note{font-size:12px;color:#91a0b6;margin-top:12px}
+
+footer{text-align:center;padding:30px;color:#8392a8;border-top:1px solid #263044}
+
+@media(max-width:500px){nav a{margin-left:9px;font-size:12px}.hero{padding-top:75px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">BRIAN AI.</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#features">Features</a>
+
+<a href="#chat">Chat</a>
+
+</nav>
+
+</header>
+
+<main>
+
+<div class="hero" id="home">
+
+<span class="tag">YOUR SMARTER FUTURE STARTS HERE</span>
+
+<h1>Meet <span>BRIAN AI</span></h1>
+
+<p>Your AI consultant for learning, business, technology, creativity and everyday problem-solving. Think bigger. Learn faster. Achieve more.</p>
+
+<a class="btn" href="#chat">Start Chatting →</a>
+
+</div>
+
+<section id="features">
+
+<h2>What can BRIAN AI do?</h2>
+
+<p class="sub">One intelligent assistant. Many possibilities.</p>
+
+<div class="features">
+
+<div class="feature">
+
+<h3>🧠 Smart Assistance</h3>
+
+<p>Get help understanding ideas, answering questions and solving everyday problems.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>💼 Business Consultant</h3>
+
+<p>Explore business ideas, planning, marketing and entrepreneurship.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>💻 Technology</h3>
+
+<p>Explore programming, AI, cybersecurity and digital innovation.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>📚 Learning</h3>
+
+<p>Understand difficult topics and develop new skills step by step.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="chat">
+
+<h2>Chat with BRIAN AI</h2>
+
+<p class="sub">Your intelligent assistant is ready to meet you.</p>
+
+<div class="chatbox">
+
+<div class="messages" id="messages">
+
+<div class="msg bot">Hello! Welcome to BRIAN AI. 👋 I'm your AI assistant. What would you like to explore today?</div>
+
+</div>
+
+<div class="inputrow">
+
+<input id="question" placeholder="Ask BRIAN AI anything..." />
+
+<button class="send" onclick="sendMessage()">Send</button>
+
+</div>
+
+<p class="note">Preview mode: connect an AI service to enable real AI answers.</p>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>© 2026 BRIAN AI. All rights reserved.</p>
+
+<p style="margin-top:8px">Your AI Consultant.</p>
+
+</footer>
+
+<script>
+
+function sendMessage(){
+
+const input=document.getElementById('question');
+
+const messages=document.getElementById('messages');
+
+const question=input.value.trim();
+
+if(!question)return;
+
+const user=document.createElement('div');
+
+user.className='msg user';
+
+user.textContent=question;
+
+messages.appendChild(user);
+
+input.value='';
+
+const reply=document.createElement('div');
+
+reply.className='msg bot';
+
+reply.textContent='Thanks for your question! This is the BRIAN AI preview. Real AI responses will be enabled when we connect the AI service.';
+
+messages.appendChild(reply);
+
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+document.getElementById('question').addEventListener('keydown',function(e){
+
+if(e.key==='Enter')sendMessage();
+
+});
+
+</script>
+
+</body>
+
+</html>
