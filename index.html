@@ -199,108 +199,129 @@ nav a{margin-left:9px;font-size:12px}
 
 </footer>
 
+
+
 <script>
 
-async function sendMessage(){
+const conversationHistory = [];
 
-const input = document.getElementById('question');
+async function sendMessage() {
 
-const messages = document.getElementById('messages');
+  const input = document.getElementById('question');
 
-const button = document.getElementById('sendButton');
+  const messages = document.getElementById('messages');
 
-const question = input.value.trim();
+  const button = document.getElementById('sendButton');
 
-if(!question || button.disabled) return;
+  const question = input.value.trim();
 
-const user = document.createElement('div');
+  if (!question || button.disabled) return;
 
-user.className = 'msg user';
+  const user = document.createElement('div');
 
-user.textContent = question;
+  user.className = 'msg user';
 
-messages.appendChild(user);
+  user.textContent = question;
 
-input.value = '';
+  messages.appendChild(user);
 
-button.disabled = true;
+  input.value = '';
 
-button.textContent = '...';
+  button.disabled = true;
 
-const loading = document.createElement('div');
+  button.textContent = '...';
 
-loading.className = 'msg bot';
+  const loading = document.createElement('div');
 
-loading.textContent = 'BRIAN AI is thinking...';
+  loading.className = 'msg bot';
 
-messages.appendChild(loading);
+  loading.textContent = 'BRIAN AI is thinking...';
 
-messages.scrollTop = messages.scrollHeight;
+  messages.appendChild(loading);
 
-try {
+  messages.scrollTop = messages.scrollHeight;
 
-const response = await fetch('/.netlify/functions/chat', {
+  try {
 
-method: 'POST',
+    const response = await fetch('/.netlify/functions/chat', {
 
-headers: {
+      method: 'POST',
 
-'Content-Type': 'application/json'
+      headers: {
 
-},
+        'Content-Type': 'application/json'
 
-body: JSON.stringify({
+      },
 
-message: question
+      body: JSON.stringify({
 
-})
+        message: question,
 
-});
+        history: conversationHistory
 
-const data = await response.json();
+      })
 
-if(!response.ok){
+    });
 
-throw new Error(data.error || 'The AI service could not respond.');
+    const data = await response.json();
+
+    if (!response.ok) {
+
+      throw new Error(data.error || 'The AI service could not respond.');
+
+    }
+
+    if (!data.answer) {
+
+      throw new Error('No answer was received. Please try again.');
+
+    }
+
+    loading.textContent = data.answer;
+
+    conversationHistory.push(
+
+      { role: 'user', content: question },
+
+      { role: 'assistant', content: data.answer }
+
+    );
+
+    if (conversationHistory.length > 20) {
+
+      conversationHistory.splice(0, 2);
+
+    }
+
+  } catch (error) {
+
+    loading.textContent =
+
+      'Sorry, I could not connect to BRIAN AI. ' + error.message;
+
+  }
+
+  button.disabled = false;
+
+  button.textContent = 'Send';
+
+  input.focus();
+
+  messages.scrollTop = messages.scrollHeight;
 
 }
 
-if(!data.answer){
+document.getElementById('question').addEventListener('keydown', function(e) {
 
-throw new Error('No answer was received. Please try again.');
+  if (e.key === 'Enter') {
 
-}
+    sendMessage();
 
-loading.textContent = data.answer;
-
-} catch(error) {
-
-loading.textContent = 'Sorry, I could not connect to BRIAN AI. ' + error.message;
-
-}
-
-button.disabled = false;
-
-button.textContent = 'Send';
-
-input.focus();
-
-messages.scrollTop = messages.scrollHeight;
-
-}
-
-document.getElementById('question').addEventListener('keydown', function(e){
-
-if(e.key === 'Enter'){
-
-sendMessage();
-
-}
+  }
 
 });
 
 </script>
-
 </body>
 
 </html>
